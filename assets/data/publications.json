@@ -1,0 +1,279 @@
+[
+  {
+    "id": "p9",
+    "title": "Rebalancing with Calibrated Sub-classes (RCS): A Statistical Fusion-based Framework for Robust Imbalanced Classification across Modalities",
+    "authors": [
+      "P. Mondal",
+      "F. Ansari",
+      "S. Das"
+    ],
+    "venue": "Information Fusion",
+    "venue_short": "Information Fusion",
+    "year": 2026,
+    "type": "journal",
+    "status": "accepted",
+    "links": {},
+    "tags": [
+      "Class imbalance",
+      "Calibration",
+      "Information fusion",
+      "Multi-modal"
+    ]
+  },
+  {
+    "id": "p8",
+    "title": "Assessing the Limits of In-Context Learning beyond Functions using Partially Ordered Relation",
+    "authors": [
+      "D. Dutta",
+      "F. Ansari",
+      "S. Das"
+    ],
+    "venue": "14th International Joint Conference on Natural Language Processing and 4th Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics (IJCNLP-AACL 2025)",
+    "venue_short": "IJCNLP-AACL 2025",
+    "year": 2025,
+    "type": "conference",
+    "status": "accepted",
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2506.13608",
+      "pdf": "https://arxiv.org/pdf/2506.13608",
+      "code": "https://anonymous.4open.science/r/ICLonPartiallyOrderSet"
+    },
+    "image": "assets/img/pubs/poset.png",
+    "abstract": "Generating rational and generally accurate responses to tasks, often accompanied by example demonstrations, highlights Large Language Model's (LLM's) remarkable In-Context Learning (ICL) capabilities without requiring updates to the model's parameter space. Despite having an ongoing exploration focused on the inference from a document-level concept, its behavior in learning well-defined functions or relations in context needs a careful investigation. In this article, we present the performance of ICL on partially ordered relation by introducing the notion of inductively increasing complexity in prompts. In most cases, the saturated performance of the chosen metric indicates that while ICL offers some benefits, its effectiveness remains constrained as we increase the complexity in the prompts even in presence of sufficient demonstrative examples. The behavior is evident from our empirical findings and has further been theoretically justified in term of its implicit optimization process.",
+    "tags": [
+      "LLM",
+      "In-context learning",
+      "Posets",
+      "GPT"
+    ]
+  },
+  {
+    "id": "p7",
+    "title": "STTP-Net: Sampling-Tailored Two-Pronged Network for Long-Tailed Class Imbalance Learning",
+    "authors": [
+      "F. Ansari",
+      "A. Panigrahi",
+      "S. Das"
+    ],
+    "venue": "Engineering Applications of Artificial Intelligence (EAAI)",
+    "venue_short": "EAAI",
+    "year": 2025,
+    "type": "journal",
+    "status": "accepted",
+    "links": {
+      "paper": "https://www.sciencedirect.com/science/article/pii/S095219762501468X?dgcid=author"
+    },
+    "image": "assets/img/pubs/sttp.jpg",
+    "abstract": "A long-tail class imbalanced learning problem is a scenario where the rare or minority classes, representing infrequent events or categories, make up the long tail of the class distribution and have disproportionately few examples compared to the dominant classes. The resulting imbalance makes it challenging to train models effectively for these underrepresented classes. We introduce a comprehensive solution - STTP-Net: Sampling-Tailored Two-Pronged Network for long-tail class-imbalanced learning, which aims to address this issue holistically. The study thoroughly examines mixed sample data augmentation techniques in conjunction with various sampling strategies to identify the most effective approaches for handling long-tail imbalance. Based on this analysis, a hybrid mixup strategy tailored explicitly for data augmentation in long-tail imbalanced settings is proposed. The core of the proposed approach comprises a two-pronged network consisting of two classification heads designed to handle long-tail imbalanced datasets. One head specializes in learning the head and median classes in this design. In contrast, the other head becomes an expert in tail classes, striking a balance between accurate prediction of tail classes without compromising accuracy for the head classes. Additionally, we address the label distribution shifts in long-tail imbalance by introducing an Effective Balanced Softmax (EBS) function. The presented method achieves state-of-the-art performance in several benchmark categories for long-tail visual recognition datasets, surpassing the most prominent and pertinent end-to-end and dual-branch approaches.",
+    "tags": [
+      "Long-tailed distribution",
+      "Class imbalance",
+      "Visual recognition",
+      "Oversampling",
+      "Augmentation"
+    ],
+    "highlight": true
+  },
+  {
+    "id": "p6",
+    "title": "Force of Attraction-Based Distribution Calibration for Enhancing Minority Class Representation",
+    "authors": [
+      "P. Mondal",
+      "F. Ansari",
+      "S. Das",
+      "P. Shamsolmoali"
+    ],
+    "venue": "2025 International Joint Conference on Neural Networks (IJCNN), IEEE",
+    "venue_short": "IJCNN 2025",
+    "year": 2025,
+    "type": "conference",
+    "status": "accepted",
+    "links": {},
+    "image": "assets/img/pubs/mot_diag.png",
+    "abstract": "Imbalanced image datasets pose significant challenges for developing robust classifiers, particularly when certain classes are heavily underrepresented. To tackle this issue, we propose Density-Driven Attraction (DDA) Oversampling, a novel technique designed to improve class representation in the latent space. Our approach begins by projecting images into disentangled latent representations, ensuring clear separation between classes and precise identification of subclasses. At the core of this method is the Density-Driven Attraction Force (DDAF), a mechanism inspired by gravitational forces. DDAF quantifies the attraction between components of well-represented and underrepresented classes, adjusting the attraction based on the density of each component. This process recalibrates the distributions of underrepresented classes by leveraging their strongest attractions, effectively simulating the natural principles of mass attraction. Extensive classification experiments on six multiclass imbalanced datasets demonstrate that DDA Oversampling outperforms existing state-of-the-art methods, resulting in more accurate and balanced class distributions.",
+    "tags": [
+      "Class imbalance",
+      "Oversampling",
+      "Image classification",
+      "Density-driven attraction"
+    ]
+  },
+  {
+    "id": "p5",
+    "title": "The Goldilocks Principle: Achieving Just Right Boundary Fidelity for Long-Tailed Classification",
+    "authors": [
+      "F. Ansari",
+      "A. Panigrahi",
+      "S. Das"
+    ],
+    "venue": "IEEE Transactions on Emerging Topics in Computational Intelligence (TETCI)",
+    "venue_short": "IEEE TETCI",
+    "year": 2025,
+    "type": "journal",
+    "status": "published",
+    "links": {
+      "paper": "https://ieeexplore.ieee.org/document/10964336"
+    },
+    "image": "assets/img/pubs/goldilock.png",
+    "abstract": "This study addresses the challenges of learning from long-tailed class imbalances in deep neural networks, particularly for image recognition. Long-tailed class imbalances occur when a dataset's class distribution is highly skewed, with a few head classes containing many instances and numerous tail classes having fewer instances. This imbalance becomes problematic when traditional classification methods, especially deep learning models, prioritize accuracy in the more frequent classes, neglecting the less common ones. Furthermore, these methods struggle to maintain consistent boundary fidelity—decision boundaries that are sharp enough to distinguish classes yet smooth enough to generalize well. Hard boundaries, often caused by overfitting tail classes, amplify intra-class variations, while overly soft boundaries blur distinctions between classes, reducing classification accuracy. We propose a dual-branch network with a shared feature extractor to overcome these challenges. This network uses instance and median samplers for head and medium classes and a reverse sampler for tail classes. Additionally, we implement a specialized loss function as a feature regularizer to reduce the model's sensitivity to irrelevant intra-class variations during classification. This loss function dynamically modulates feature representation alignment, promoting cohesive intra-class structures and clear inter-class separations. To achieve this, our framework incorporates two key components: Dual-Branch Sampler-Guided Mixup (DBSGM) and Adaptive Class-Aware Feature Regularizer (ACFR), which work together to balance class representation and refine decision boundaries. Integrating DBSGM and ACFR during training helps shape decision boundaries that align with class semantics. To ensure class boundaries are appropriately defined, we propose the temperature-adaptive supervised contrastive loss (TASCL) within the ACFR module, achieving the right balance between smoothness and sharpness. Our single-stage, end-to-end framework demonstrates significant performance improvements, offering a promising solution to the challenges of long-tailed class imbalances in deep learning.",
+    "tags": [
+      "Long-tailed classification",
+      "Boundary fidelity",
+      "Contrastive learning",
+      "Image recognition"
+    ],
+    "highlight": true
+  },
+  {
+    "id": "p4",
+    "title": "Algorithmic Fairness in Lesion Classification by Mitigating Class Imbalance and Skin Tone Bias",
+    "authors": [
+      "F. Ansari",
+      "T. Chakraborti",
+      "S. Das"
+    ],
+    "venue": "Medical Image Computing and Computer Assisted Intervention (MICCAI 2024), Marrakesh, Morocco, pp. 373–382, Springer Nature Switzerland",
+    "venue_short": "MICCAI 2024",
+    "year": 2024,
+    "type": "conference",
+    "status": "published",
+    "links": {
+      "paper": "https://link.springer.com/chapter/10.1007/978-3-031-72378-0_35",
+      "doi": "https://doi.org/10.1007/978-3-031-72378-0_35"
+    },
+    "image": "assets/img/pubs/skin_fairness.jpg",
+    "abstract": "Deep learning models have shown considerable promise in the classification of skin lesions. However, a notable challenge arises from their inherent bias towards dominant skin tones and the issue of imbalanced class representation. This study introduces a novel data augmentation technique designed to address these limitations. Our approach harnesses contextual information from the prevalent class to synthesize various samples representing minority classes. Using a mixup-based algorithm guided by an adaptive sampler, our method effectively tackles bias and class imbalance issues. The adaptive sampler dynamically adjusts sampling probabilities based on the network's meta-set performance, enhancing overall accuracy. Our research demonstrates the efficacy of this approach in mitigating skin tone bias and achieving robust lesion classification across a spectrum of diverse skin colors from two distinct benchmark datasets, offering promising implications for improving dermatological diagnostic systems.",
+    "tags": [
+      "Algorithmic fairness",
+      "Skin lesion classification",
+      "Medical imaging",
+      "Bias mitigation"
+    ],
+    "highlight": true
+  },
+  {
+    "id": "p3",
+    "title": "CCO: A Cluster Core-based Oversampling Technique for Improved Class-Imbalanced Learning",
+    "authors": [
+      "P. Mondal",
+      "F. Ansari",
+      "S. Das"
+    ],
+    "venue": "IEEE Transactions on Emerging Topics in Computational Intelligence (TETCI)",
+    "venue_short": "IEEE TETCI",
+    "year": 2024,
+    "type": "journal",
+    "status": "published",
+    "links": {
+      "paper": "https://ieeexplore.ieee.org/document/10555431"
+    },
+    "image": "assets/img/pubs/cco_oversampling.gif",
+    "abstract": "Supervised classification problems from the real world typically face a challenge characterized by the scarcity of samples in one or more target classes compared to the rest of the majority classes. In response to such class imbalance, we propose an oversampling technique based on clustering, aiming to populate the minority class with synthetic samples. This approach capitalizes on the notion of \"Cluster Cores,\" representing locally dense regions within clusters. These Cluster Cores act as central, densely crowded areas that capture intricate topological properties of the corresponding clusters, especially in complex datasets with a non-convex spatial orientation in the feature space. By concentrating on these high-density regions, our clustering-based oversampling technique generates synthetic samples within the convex hull region of minority class instances in the formed clusters. This strategy ensures the creation of points that align with the data space and considers each minority instance within a specific cluster, thereby averting the problems encountered due to the generation of artificial samples by mere linear combination of the minority class data points, as is encountered in SMOTE (Synthetic Minority Oversampling Technique)-based algorithms. To assess the efficacy of our proposal, we conducted experimental comparisons against several cutting-edge algorithms, considering an array of evaluation metrics on well-known datasets used in the literature for both binary and multi-class classification. Additionally, we undertook a detailed ablation study, scrutinized existing algorithms in our context, delineated their strengths and limitations, and contemplated potential research directions in this domain.",
+    "tags": [
+      "Oversampling",
+      "Class imbalance",
+      "Clustering",
+      "Synthetic samples"
+    ]
+  },
+  {
+    "id": "p2",
+    "title": "Mo2E: Mixture of Two Experts for Class-Imbalanced Learning from Medical Images",
+    "authors": [
+      "F. Ansari",
+      "A. Bhattacharya",
+      "B. Saha",
+      "S. Das"
+    ],
+    "venue": "2024 IEEE International Symposium on Biomedical Imaging (ISBI), Athens, Greece, pp. 1–5",
+    "venue_short": "ISBI 2024",
+    "year": 2024,
+    "type": "conference",
+    "status": "published",
+    "links": {
+      "paper": "https://ieeexplore.ieee.org/document/10635212"
+    },
+    "image": "assets/img/pubs/mo2e_experts.gif",
+    "abstract": "Class imbalance in the medical image dataset is almost inherent due to the limited availability of clinical data for certain diseases and patient populations. Under-represented classes in the training set affect the classification task because the classifier tends to learn more from the majority classes, which are more common in the dataset and ignore data from the minority classes. To mitigate this issue, we propose a method to learn using two different convolutional neural network-based experts; such experts try to learn boundaries within the head classes, between the head and tail classes, and within the tail classes. During expert training, we integrate the MixUp regularization method to augment imbalanced data, employing distinct data sampling strategies for more effective mixing compared to random selection in traditional MixUp. During the inference phase, we combine the logits of the different experts based on their expertise in the corresponding classes. This way, we can improve the accuracy of the head and tail classes. Experiments using highly imbalanced and long-tailed datasets demonstrate the effectiveness of the suggested framework.",
+    "tags": [
+      "Medical imaging",
+      "Mixture of experts",
+      "Class imbalance",
+      "MixUp"
+    ]
+  },
+  {
+    "id": "p1",
+    "title": "Handling Class Imbalance by Estimating Minority Class Statistics",
+    "authors": [
+      "F. Ansari",
+      "S. Das",
+      "P. Shamsolmoali"
+    ],
+    "venue": "2023 International Joint Conference on Neural Networks (IJCNN), Gold Coast, Australia, pp. 1–8, IEEE",
+    "venue_short": "IJCNN 2023",
+    "year": 2023,
+    "type": "conference",
+    "status": "published",
+    "links": {
+      "paper": "https://ieeexplore.ieee.org/document/10191975"
+    },
+    "image": "assets/img/pubs/minority_statistics.gif",
+    "abstract": "The problem of class imbalance arises in machine learning due to the unequal class-specific distribution of data, where most samples belong to one class, and only a few represent the others. To tackle this issue, one paradigm is to use oversampling techniques that synthesize artificial samples of the minority class using the convex combination of the minority class samples taken in some specialized way for different methods. Existing methods do not take into account any information regarding the actual distribution of the minority class, which leads to inconsistencies between the generated distribution and the actual distribution that the minority class might have. In this paper, we propose a parametrization-based method that tries to estimate the statistics of the minority class samples using the statistics of the nearby classes. Using the different hyperparameters, we can control the distribution such that it may approximate the original distribution. Experiments using synthetic and real-world benchmark datasets demonstrate the usefulness of our techniques across multiple metrics.",
+    "tags": [
+      "Class imbalance",
+      "Oversampling",
+      "Minority class statistics"
+    ]
+  },
+  {
+    "id": "ur2",
+    "title": "APFEx: Adaptive Pareto Front Explorer for Intersectional Fairness",
+    "authors": [
+      "P. Mondal",
+      "F. Ansari",
+      "S. Das"
+    ],
+    "venue": "arXiv preprint arXiv:2509.13908",
+    "venue_short": "arXiv",
+    "year": 2025,
+    "type": "preprint",
+    "status": "under-review",
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2509.13908",
+      "pdf": "https://arxiv.org/pdf/2509.13908"
+    },
+    "tags": [
+      "Intersectional fairness",
+      "Pareto optimization",
+      "Bias mitigation"
+    ]
+  },
+  {
+    "id": "ur1",
+    "title": "On the Existence of Universal Simulators of Attention",
+    "authors": [
+      "D. Dutta",
+      "F. Ansari",
+      "A. Chakrabarty",
+      "S. Das"
+    ],
+    "venue": "arXiv preprint arXiv:2506.18739",
+    "venue_short": "arXiv",
+    "year": 2025,
+    "type": "preprint",
+    "status": "under-review",
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2506.18739",
+      "pdf": "https://arxiv.org/pdf/2506.18739"
+    },
+    "image": "assets/img/pubs/U.png",
+    "abstract": "Prior work on the learnability of transformers has established its capacity to approximate specific algorithmic patterns through training under restrictive architectural assumptions. Fundamentally, these arguments remain data-driven and therefore can only provide a probabilistic guarantee. Expressivity, on the contrary, has theoretically been explored to address the problems computable by such architecture. These results proved the Turing-completeness of transformers, investigated bounds focused on circuit complexity, and formal logic. Being at the crossroad between learnability and expressivity, the question remains: can transformer architectures exactly simulate an arbitrary attention mechanism, or in particular, the underlying operations? In this study, we investigate the transformer encoder’s ability to simulate a vanilla attention mechanism. By constructing a universal simulator U composed of transformer encoders, we present algorithmic solutions to identically replicate attention outputs and the underlying elementary matrix and activation operations via RASP, a formal framework for transformer computation. Our proofs, for the first time, show the existence of an algorithmically achievable data-agnostic solution, previously known to be approximated only by learning.",
+    "tags": [
+      "Transformers",
+      "Expressivity",
+      "Attention",
+      "RASP"
+    ]
+  }
+]

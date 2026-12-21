@@ -1,42 +1,71 @@
+# Faizanuddin Ansari: personal website
 
-# Academic Pages
+Source of <https://ziaf.github.io/home/>. It is a plain static site (HTML, CSS and vanilla JS) with no build step and no Jekyll. The `.nojekyll` file tells GitHub Pages to serve the files as they are.
 
-![pages-build-deployment](https://github.com/academicpages/academicpages.github.io/actions/workflows/pages/pages-build-deployment/badge.svg)
+## Structure
 
-Academic Pages is a Github Pages template for academic websites.
+```
+index.html            Home: about, current role, research interests, news, selected papers, skills
+publications.html     All papers, rendered from assets/data/publications.json
+cv.html               Experience: work, education, projects, awards, exams, skills
+services.html         Academic services: reviewing, talks, teaching, organizing, mentorship
+blog.html             Articles (Medium / Analytics Vidhya)
+404.html
+assets/css/style.css  Shared design system (+ one small page-specific CSS file per page)
+assets/js/main.js     Shared: nav, mobile menu, theme toggle, scroll reveal, back-to-top, Scholar links
+assets/js/publications.js   Publications page renderer (filters, search, BibTeX, citation counts)
+assets/data/publications.json   Source of truth for papers
+assets/data/site.json           Site settings, including "scholar_id"
+assets/data/scholar.json        Generated from Google Scholar (may be empty; the UI degrades gracefully)
+assets/files/Faizanuddin_Ansari_CV.pdf   CV download
+scripts/update_scholar.py       Fetches Google Scholar data into scholar.json
+.github/workflows/scholar.yml   Weekly + manual GitHub Action that runs the script
+```
 
+The site is served from the `/home/` sub-path, so all links must be **relative** (`publications.html`, `assets/...`) and never start with `/`.
 
-# Getting Started
+## Local preview
 
-1. Register a GitHub account if you don't have one and confirm your e-mail (required!)
-1. Click the "Use this template" button in the top right.
-1. On the "New repository" page, enter your repository name as "[your GitHub username].github.io", which will also be your website's URL.
-1. Set site-wide configuration and add your content.
-1. Upload any files (like PDFs, .zip files, etc.) to the `files/` directory. They will appear at https://[your GitHub username].github.io/files/example.pdf.  
-1. Check status by going to the repository settings, in the "GitHub pages" section
-1. (Optional) Use the Jupyter notebooks or python scripts in the `markdown_generator` folder to generate markdown files for publications and talks from a TSV file.
+```bash
+python -m http.server 8000
+# then open http://localhost:8000/
+```
 
-See more info at https://academicpages.github.io/
+The publications page loads JSON with `fetch()`, so open it through the local server rather than as a `file://` path.
 
-## Running Locally
+## Editing content
 
-When you are initially working your website, it is very useful to be able to preview the changes locally before pushing them to GitHub. To work locally you will need to:
+Which file holds what:
 
-1. Clone the repository and made updates as detailed above.
-1. Make sure you have ruby-dev, bundler, and nodejs installed: `sudo apt install ruby-dev ruby-bundler nodejs`
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
-1. Run `jekyll serve -l -H localhost` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change.
+| Content | Where to edit |
+| --- | --- |
+| Bio, current role, research interests, news, skills, home-page stats | `index.html` (the news list is in the "Latest News" section) |
+| Work experience, education, research profile, projects, awards, exams, skills | `cv.html` |
+| Reviewing, invited talks, teaching, organizing, mentorship | `services.html` |
+| Blog posts (static cards; images in `assets/img/blog/`) | `blog.html` |
+| Papers (list, abstracts, links, thumbnails in `assets/img/pubs/`) | `assets/data/publications.json` |
+| Google Scholar ID | `assets/data/site.json` |
+| Navbar and footer | repeated in every `.html` page; update all six when you change them |
+| Colours, fonts, layout | `assets/css/style.css` (design tokens at the top) and the per-page CSS files |
+| Profile photo | `assets/img/pp.jpg` (square, about 479x479) and `assets/img/pp1.jpg` (hover image) |
 
-If you are running on Linux it may be necessary to install some additional dependencies prior to being able to run locally: `sudo apt install build-essential gcc make`
+- **Papers:** edit `assets/data/publications.json`. Each entry has `id`, `title`, `authors` (your own name is highlighted automatically), `venue`, `venue_short`, `year`, `type` (`journal` / `conference` / `preprint`), `status` (`published` / `accepted` / `under-review`), `links` (`paper`, `arxiv`, `pdf`, `code`, `doi`), and optionally `image`, `abstract`, `tags` and `highlight`.
+- **Google Scholar ID:** set `"scholar_id"` in `assets/data/site.json`. Use the `user=` value from your Scholar profile URL. Every Scholar link on the site is built from this value. While it is empty, the links fall back to a Scholar search for "Faizanuddin Ansari".
+- **CV PDF:** replace `assets/files/Faizanuddin_Ansari_CV.pdf` and keep the same file name.
 
-# Maintenance 
+## Google Scholar sync
 
-Bug reports and feature requests to the template  should be [submitted via GitHub](https://github.com/academicpages/academicpages.github.io/issues/new/choose). For questions concerning how to style the template, please feel free to start a [new discussion on GitHub](https://github.com/academicpages/academicpages.github.io/discussions).
+`scripts/update_scholar.py` uses the [`scholarly`](https://pypi.org/project/scholarly/) package. It writes citation totals, h-index, i10-index and per-paper citation counts to `assets/data/scholar.json`. The publications page merges those counts by title.
 
-This repository was forked (then detached) by [Stuart Geiger](https://github.com/staeiou) from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/), which is © 2016 Michael Rose and released under the MIT License (see LICENSE.md). It is currently being maintained by [Robert Zupko](https://github.com/rjzupkoii) and additional maintainers would be welcomed.
+- **Locally:** `pip install scholarly`, then run `python scripts/update_scholar.py` and commit `assets/data/scholar.json`. Add `--add-missing` to also append Scholar papers that are not yet in `publications.json`. Review the appended entries before you commit.
+- **GitHub Action:** `.github/workflows/scholar.yml` runs every Monday and can also be started by hand (Actions → "Update Google Scholar data" → Run workflow). It commits only when the data changed.
+  - Google Scholar often blocks GitHub-hosted runners. To work around this, add a repository secret `SCRAPER_API_KEY` (a [ScraperAPI](https://www.scraperapi.com/) key) so the requests go through a proxy. A blocked fetch never fails the job, but it shows up as a warning and in the run's job summary. If it keeps failing, run the script locally instead.
+  - GitHub disables scheduled workflows after 60 days with no repository activity. If that happens, re-enable the workflow from the Actions tab.
 
-## Bugfixes and enhancements
+## Publishing
 
-If you have bugfixes and enhancements that you would like to submit as a pull request, you will need to [fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo) this repository as opposed to using it as a template. This will also allow you to [synchronize your copy](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork) of template to your fork as well.
+GitHub Pages: Settings → Pages → "Deploy from a branch", branch `master`, folder `/ (root)`. The Scholar workflow declares `contents: write` so it can commit `scholar.json`; if your account or organisation restricts workflow permissions, allow "Read and write" under Settings → Actions → General.
 
-Unfortunately, one logistical issue with a template theme like Academic Pages that makes it a little tricky to get bug fixes and updates to the core theme. If you use this template and customize it, you will probably get merge conflicts if you attempt to synchronize. If you want to save your various .yml configuration files and markdown files, you can delete the repository and fork it again. Or you can manually patch.
+## License
+
+See [LICENSE](LICENSE).

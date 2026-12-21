@@ -1,0 +1,114 @@
+/* =============================================================================
+   services.html — page-specific styles (loaded after style.css)
+   Uses only theme tokens from style.css so dark mode works automatically.
+   ============================================================================= */
+
+/* ---------- In-page jump links (header) ---------- */
+.svc-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.svc-jump a {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 13px; border-radius: 999px; font-size: 0.86rem; font-weight: 600;
+  background: var(--surface); color: var(--heading); border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--t), color var(--t), border-color var(--t), transform var(--t);
+}
+.svc-jump a i { color: var(--primary); transition: color var(--t); }
+.svc-jump a:hover, .svc-jump a:focus-visible { background: var(--solid-primary); border-color: var(--solid-primary); color: #fff; transform: translateY(-2px); }
+.svc-jump a:hover i, .svc-jump a:focus-visible i { color: #fff; }
+
+/* ---------- Chip lists (reviewing, institutes) ---------- */
+.svc-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; padding: 0; }
+.card ul.svc-chips { margin-top: 4px; }
+.svc-chips .skill-tag { margin: 0; line-height: 1.4; text-align: left; }
+.svc-chips .skill-tag small { white-space: nowrap; }
+
+/* ---------- Reviewing venues (full-width rows) ---------- */
+.svc-review-grid { align-items: start; }
+.svc-review-grid > .card { height: auto; }
+.venue-list { list-style: none; padding: 0; display: grid; gap: 8px; }
+.card ul.venue-list { margin-top: 4px; }
+.venue-list li {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  margin: 0; padding: 10px 14px; border-radius: 10px;
+  background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--primary);
+  color: var(--heading); font-size: 0.92rem; font-weight: 500; line-height: 1.4;
+}
+.venue-list li.accent { border-left-color: var(--accent); }
+.venue-list .badge { flex-shrink: 0; white-space: nowrap; }
+
+/* ---------- Dated list (teaching, projects) ---------- */
+.svc-list { list-style: none; padding: 0; }
+.card ul.svc-list { margin-top: 0; }
+.svc-list li {
+  display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: start;
+  padding: 12px 0; border-bottom: 1px dashed var(--border); margin: 0;
+}
+.svc-list li:first-child { padding-top: 0; }
+.svc-list li:last-child { border-bottom: none; padding-bottom: 0; }
+.svc-when {
+  display: inline-block; justify-self: start;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap;
+  padding: 3px 10px; border-radius: 999px;
+  background: rgba(var(--primary-rgb), 0.12); color: var(--primary);
+}
+.svc-where { display: block; color: var(--muted); font-size: 0.92rem; margin-top: 2px; }
+
+/* ---------- Icon + body items (talks, industry) ---------- */
+.svc-item { display: flex; gap: 18px; align-items: flex-start; }
+.svc-item .icon-circle { margin-bottom: 0; }
+.svc-item-title { font-size: 1.08rem; font-weight: 700; margin: 8px 0 4px; }
+.svc-item-meta { font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
+.svc-bullets { padding-left: 18px; }
+
+/* ---------- Organization timeline ---------- */
+.org-list { list-style: none; padding: 0; position: relative; display: grid; gap: 16px; }
+.org-list::before {
+  content: ''; position: absolute; left: 40px; top: 10px; bottom: 10px; width: 2px;
+  background: var(--gradient); opacity: 0.35; border-radius: 2px;
+}
+.org-item {
+  position: relative; display: flex; gap: 18px; align-items: flex-start;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px 22px 18px 18px; box-shadow: var(--shadow-sm);
+  transition: transform var(--t), box-shadow var(--t), border-color var(--t);
+}
+.org-item:hover { transform: translateX(4px); box-shadow: var(--shadow); border-color: rgba(var(--primary-rgb), 0.35); }
+.org-icon {
+  flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--gradient-solid); color: #fff; font-size: 1.05rem; box-shadow: var(--shadow);
+  position: relative; z-index: 1;
+}
+.org-icon.accent { background: var(--solid-accent); }
+.org-content { min-width: 0; }
+.org-year { font-size: 0.8rem; font-weight: 700; color: var(--accent); letter-spacing: 0.03em; }
+.org-title { font-size: 1.05rem; font-weight: 700; margin: 2px 0 4px; }
+.org-details { color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- Students ---------- */
+.student-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.student {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 16px 18px; border-left: 3px solid var(--primary);
+}
+.student:nth-child(even) { border-left-color: var(--accent); }
+.student-name { font-size: 1rem; font-weight: 700; margin: 8px 0 6px; }
+.student-thesis { font-style: italic; color: var(--text); font-size: 0.94rem; }
+.card .student-unit, .student-unit { color: var(--muted); font-size: 0.84rem; margin-top: 6px; }
+
+
+.svc-more { margin-top: -24px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .svc-list li { grid-template-columns: 1fr; gap: 6px; }
+  .svc-item { flex-direction: column; gap: 10px; }
+  .venue-list li { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .org-item { padding: 16px; }
+  .org-list::before { left: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-jump a, .org-item { transition: none; }
+  .svc-jump a:hover, .org-item:hover { transform: none; }
+}

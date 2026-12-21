@@ -1,0 +1,112 @@
+/* =============================================================================
+   cv.html (Experience page) — page-specific styles. Loaded after style.css.
+   Uses only theme tokens from style.css so dark mode works automatically.
+   ============================================================================= */
+
+/* ---------- Header ---------- */
+.cv-header-actions { margin-top: 22px; }
+.cv-toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.cv-toc a {
+  font-size: 0.85rem; font-weight: 500; color: var(--muted);
+  padding: 5px 12px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border);
+  transition: color var(--t), border-color var(--t), background-color var(--t);
+}
+.cv-toc a:hover, .cv-toc a:focus-visible { color: var(--primary); border-color: rgba(var(--primary-rgb), 0.45); }
+
+/* ---------- Role header ---------- */
+.cv-role-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+
+/* ---------- Philips themes ---------- */
+.cv-themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 6px; }
+.cv-theme {
+  background: var(--bg-soft); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 18px 16px;
+  display: flex; flex-direction: column;
+}
+.cv-theme-title { display: flex; align-items: center; gap: 10px; font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+.cv-theme-title .icon-circle { width: 34px; height: 34px; font-size: 0.9rem; border-radius: 10px; margin-bottom: 0; }
+.cv-theme .timeline-body li { font-size: 0.94rem; }
+
+/* ---------- Metric chips ---------- */
+.metric-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.metric-chip {
+  display: inline-flex; align-items: baseline; gap: 5px;
+  font-size: 0.78rem; color: var(--text); line-height: 1.3;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(var(--primary-rgb), 0.08); border: 1px solid rgba(var(--primary-rgb), 0.25);
+}
+.metric-chip strong { color: var(--primary); font-weight: 700; font-size: 0.86rem; }
+.metric-chip.accent { background: rgba(var(--accent-rgb), 0.08); border-color: rgba(var(--accent-rgb), 0.28); }
+.metric-chip.accent strong { color: var(--accent); }
+
+.cv-stack { margin-top: 18px; gap: 8px; }
+.cv-stack .skill-tag { font-size: 0.8rem; padding: 4px 11px; }
+
+/* ---------- Education ---------- */
+.cv-thesis { margin-top: 4px; }
+.timeline-org a { color: inherit; }
+.timeline-org a:hover { color: var(--primary); }
+
+/* ---------- Research profile ---------- */
+.cv-profile { height: auto; border-left: 4px solid var(--primary); }
+
+/* ---------- Projects ---------- */
+.cv-project { display: flex; flex-direction: column; gap: 10px; }
+.cv-project .badge { align-self: flex-start; }
+.cv-project .card-title { font-size: 1.05rem; margin-bottom: 0; }
+.cv-project p { font-size: 0.94rem; }
+
+/* ---------- Awards ---------- */
+.cv-award { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.cv-award-title { font-size: 1rem; font-weight: 700; }
+.cv-award p { font-size: 0.88rem; margin-top: 6px; }
+
+/* ---------- Exams ---------- */
+.cv-exam { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; }
+.cv-exam-value { font-size: 1.8rem; font-weight: 800; line-height: 1.1; }
+.cv-exam-label { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+
+/* ---------- Skills ---------- */
+.cv-skill-group { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 18px; }
+.cv-skill-group:first-of-type { margin-top: 0; }
+.cv-skill-group + .skills-container { margin-top: 8px; }
+
+/* ---------- Expertise list ---------- */
+.expertise-list { list-style: none; padding: 0; margin-top: 14px; display: grid; gap: 10px; }
+.expertise-list li {
+  display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start;
+  padding: 10px 14px; border-radius: 10px; margin: 0;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.expertise-list li > i {
+  width: 32px; height: 32px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(var(--primary-rgb), 0.12); color: var(--primary); font-size: 0.85rem;
+}
+.expertise-list li.accent > i { background: rgba(var(--accent-rgb), 0.14); color: var(--accent); }
+.expertise-list strong { display: block; font-size: 0.95rem; line-height: 1.35; padding-top: 5px; }
+.expertise-list span { display: block; font-size: 0.85rem; color: var(--muted); line-height: 1.45; }
+
+/* ---------- CTA ---------- */
+.cv-cta { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; height: auto; }
+.cv-cta .card-title { margin-bottom: 4px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .cv-awards, .cv-exams { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .cv-themes { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  /* give the experience text the full width on phones */
+  .timeline { padding-left: 0; }
+  .timeline::before, .timeline-item::before { display: none; }
+  .timeline-item > .card { padding: 16px; }
+  .cv-themes { gap: 18px; }
+  .cv-theme { background: none; border: none; border-radius: 0; padding: 0; }
+  .cv-theme + .cv-theme { padding-top: 16px; border-top: 1px dashed var(--border); }
+}
+@media (max-width: 520px) {
+  .cv-awards, .cv-exams { grid-template-columns: 1fr; }
+}
