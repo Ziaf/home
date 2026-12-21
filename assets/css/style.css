@@ -355,6 +355,8 @@ h1, .hero-name { font-size: 2.9rem; font-weight: 800; margin-bottom: 12px; lette
 .hero-sub > span { display: inline-block; }
 .hero-sub .sep { color: var(--border); font-weight: 400; }
 .tagline { color: var(--text); max-width: 640px; margin-bottom: 14px; }
+.hero-intro { font-size: 1.05rem; line-height: 1.7; }
+.hero-intro strong { color: var(--primary); font-weight: 600; }
 .contact-info { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.98rem; flex-wrap: wrap; }
 .contact-info i { color: var(--primary); }
 .contact-info a { color: var(--text); }
