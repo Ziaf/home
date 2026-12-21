@@ -62,24 +62,7 @@
     });
   }
 
-  /* ---------- Stats & Scholar card ---------- */
-  function renderStats() {
-    var el = document.getElementById('pubStats');
-    if (!el) return;
-    var c = counts();
-    var firstAuthor = state.pubs.filter(function (p) { return p.authors && p.authors.length && isMe(p.authors[0]); }).length;
-    var items = [
-      [c.all, 'Papers'],
-      [c.journal, 'Journal articles'],
-      [c.conference, 'Conference papers'],
-      [c.preprint, 'Preprints'],
-      [firstAuthor, 'First-author']
-    ];
-    el.innerHTML = items.map(function (it) {
-      return '<div class="stat"><span class="stat-number">' + esc(it[0]) + '</span><span class="stat-label">' + esc(it[1]) + '</span></div>';
-    }).join('');
-  }
-
+  /* ---------- Scholar card ---------- */
   function formatDate(iso) {
     var d = new Date(iso);
     if (isNaN(d.getTime())) return String(iso);
@@ -99,13 +82,15 @@
       if (typeof prof.hindex === 'number') metrics.push(['h-index', prof.hindex]);
       if (typeof prof.i10index === 'number') metrics.push(['i10-index', prof.i10index]);
     }
-    if (!metrics.length) { card.hidden = true; return; }
+    var section = document.getElementById('overview');
+    if (!metrics.length) { card.hidden = true; if (section) section.hidden = true; return; }
     document.getElementById('scholarMetrics').innerHTML = metrics.map(function (m) {
       return '<div class="scholar-metric"><dt>' + esc(m[0]) + '</dt><dd>' + esc(m[1]) + '</dd></div>';
     }).join('');
     var synced = document.getElementById('scholarSynced');
     synced.textContent = s.fetched_at ? 'Last synced from Google Scholar: ' + formatDate(s.fetched_at) : 'From Google Scholar';
     card.hidden = false;
+    if (section) section.hidden = false;
   }
 
   /* ---------- Filtering ---------- */
@@ -401,7 +386,6 @@
     pubs.sort(function (a, b) { return (b.year || 0) - (a.year || 0); });
     mergeScholar(pubs, scholar);
     state.pubs = pubs;
-    renderStats();
     renderScholarCard();
     bindUI();
     render();
