@@ -129,7 +129,7 @@
       <!-- About -->
       <section class="section animate-up" id="about">
         <h2 class="section-title">About Me</h2>
-        <p>I'm a <strong>Data &amp; AI Scientist at Philips</strong>, where I build and deploy computer-vision and generative-AI solutions for medical imaging systems — from autoencoder-based artefact detection for Philips Azurion X-ray videos to agentic retrieval-augmented generation (RAG) tooling and LLM-based DICOM privacy classification.</p>
+        <p>I'm a <strong>Data &amp; AI Scientist at Philips</strong>, where I build and deploy computer-vision solutions for medical imaging systems — from detecting visual artefacts in Philips Azurion X-ray videos to analysing the text colours shown on Azurion displays with OCR.</p>
         <p>I received my <strong>Ph.D.</strong> from the <a class="text-link" href="https://www.isical.ac.in" target="_blank" rel="noopener">Indian Statistical Institute (ISI), Kolkata</a>, where I worked under the supervision of <a class="text-link" href="https://www.isical.ac.in/~swagatam.das/" target="_blank" rel="noopener">Prof. Swagatam Das</a> in the <a class="text-link" href="https://www.isical.ac.in/~ecsu/" target="_blank" rel="noopener">Electronics and Communication Sciences Unit (ECSU)</a>. My thesis, <em>"Generalization under Sub-population Shift: Equitable Models for Imbalanced, Long-tailed, and Fair Representation Learning"</em>, studies how to make deep models reliable when the training data is far from ideal.</p>
         <p>Most real-world datasets are imbalanced, biased, or simply too small to learn from effectively. My research develops <strong>robust and fair deep learning methods</strong> for <strong>class imbalance</strong>, <strong>long-tailed distributions</strong>, <strong>group biases</strong> and <strong>limited data</strong> — through oversampling, distribution calibration, mixed-data augmentation, boundary-fidelity principles and autoencoder-based generative modeling that synthesizes balanced representations. I have also contributed to understanding the <strong>reasoning capabilities and representational limits of large language models</strong>, through studies on in-context learning with structured tasks and the architectural foundations of attention.</p>
         <div class="btn-group">
@@ -147,10 +147,9 @@
             <h3 class="card-title"><i class="fas fa-briefcase" aria-hidden="true"></i> Data &amp; AI Scientist I · Philips</h3>
             <p class="card-meta"><span class="badge badge-success">Current</span> October 2025 – Present</p>
             <ul>
-              <li>Developed and deployed five detector-specific autoencoders to identify visual artefacts in videos from Philips Azurion X-ray systems, validated in staging with Docker and Kubernetes.</li>
-              <li>Used a pretrained DINOv2 vision transformer, PCA and adaptive thresholds to avoid retraining, cutting average video processing time from 47.6 to 17.1 seconds; detected all 154 affected videos in a blind test of 220 (100% recall, 99.35% precision).</li>
-              <li>Co-developed RAG-Engineer, a seven-agent framework used by generative AI engineers to build, benchmark and deploy retrieval-augmented generation systems.</li>
-              <li>Proposed an LLM-based DICOM privacy classifier (93.15% recall for direct identifiers across 2,382 expert-labeled entries); co-authored four invention disclosures, two as lead inventor.</li>
+              <li>Developed and deployed five detector-specific models to identify visual artefacts in videos from Philips Azurion X-ray systems, using a pretrained DINOv2 vision transformer, PCA and adaptive thresholds to avoid retraining.</li>
+              <li>Cut average video processing time from 47.6 to 17.1 seconds; achieved 100% recall and 99.35% precision in blind testing, and 96.43% recall with a 0% false-positive rate in an independent evaluation.</li>
+              <li>Evaluated optical character recognition (OCR) on 935,000+ image crops from Azurion displays and developed LuminaTrace to identify text colors with 99.97% accuracy against a 97% target.</li>
             </ul>
             <div class="card-footer"><a href="cv.html" class="text-link">Full experience <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
           </div>
@@ -197,11 +196,6 @@
             <span class="icon-circle"><i class="fas fa-comments" aria-hidden="true"></i></span>
             <h3 class="card-title">Large &amp; Small Language Models</h3>
             <p>Reasoning capabilities and representational limits of LLMs: in-context learning with structured tasks and the architectural foundations of attention.</p>
-          </div>
-          <div class="card">
-            <span class="icon-circle accent"><i class="fas fa-compass" aria-hidden="true"></i></span>
-            <h3 class="card-title">Future Directions</h3>
-            <p>Partial-label long-tailed image recognition, continual learning and intersectional fairness in medical imaging.</p>
           </div>
         </div>
       </section>
@@ -343,9 +337,6 @@
               <span class="skill-tag accent">NumPy</span>
               <span class="skill-tag accent">torchvision</span>
               <span class="skill-tag accent">DINOv2</span>
-              <span class="skill-tag accent">RAG / Agentic AI</span>
-              <span class="skill-tag accent">Docker</span>
-              <span class="skill-tag accent">Kubernetes</span>
             </div>
           </div>
         </div>

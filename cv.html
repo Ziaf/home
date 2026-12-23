@@ -117,17 +117,16 @@
                   <h4 class="cv-theme-title"><span class="icon-circle"><i class="fas fa-video" aria-hidden="true"></i></span> Visual anomaly detection</h4>
                   <div class="timeline-body">
                     <ul>
-                      <li>Developed and deployed five detector-specific autoencoders to identify visual artefacts in videos from Philips Azurion X-ray systems. Validated releases in staging using Docker and Kubernetes.</li>
+                      <li>Developed and deployed five detector-specific models to identify visual artefacts in videos from Philips Azurion X-ray systems.</li>
                       <li>Used a pretrained DINOv2 vision transformer, PCA and adaptive thresholds to avoid retraining. Cut average video processing time from 47.6 to 17.1 seconds.</li>
-                      <li>Detected all 154 affected videos in a blind test of 220 videos (100% recall, 99.35% precision). On a separate set of 250 videos, achieved 96.43% recall with no false alarms.</li>
+                      <li>Achieved 100% recall and 99.35% precision in blind testing, and 96.43% recall with a 0% false-positive rate in an independent evaluation.</li>
                     </ul>
                   </div>
                   <div class="metric-chips" aria-label="Key metrics">
-                    <span class="metric-chip"><strong>5</strong> detector-specific autoencoders</span>
+                    <span class="metric-chip"><strong>5</strong> detector-specific models</span>
                     <span class="metric-chip"><strong>47.6 s &rarr; 17.1 s</strong> avg. processing time</span>
-                    <span class="metric-chip"><strong>100%</strong> recall · 154/154 (blind test of 220)</span>
-                    <span class="metric-chip"><strong>99.35%</strong> precision</span>
-                    <span class="metric-chip"><strong>96.43%</strong> recall, no false alarms (250 videos)</span>
+                    <span class="metric-chip"><strong>100%</strong> recall · <strong>99.35%</strong> precision (blind testing)</span>
+                    <span class="metric-chip accent"><strong>96.43%</strong> recall, 0% false positives (independent evaluation)</span>
                   </div>
                 </div>
 
@@ -143,42 +142,10 @@
                     <span class="metric-chip accent"><strong>99.97%</strong> text-colour accuracy (target 97%)</span>
                   </div>
                 </div>
-
-                <div class="cv-theme">
-                  <h4 class="cv-theme-title"><span class="icon-circle"><i class="fas fa-robot" aria-hidden="true"></i></span> Generative &amp; agentic AI</h4>
-                  <div class="timeline-body">
-                    <ul>
-                      <li>Co-developed RAG-Engineer, a seven-agent framework used by generative AI engineers to build, benchmark and deploy retrieval-augmented generation systems.</li>
-                      <li>Proposed an LLM-based DICOM privacy classifier and built its reference database. It achieved 93.15% recall for direct identifiers across 2,382 expert-labeled entries. The AI Impact Sprint became a dedicated project.</li>
-                      <li>Proposed AI-assisted MRI planning with expert feedback in a second AI Impact Sprint. Across 11 plans for five patients, our prototype increased complete 3D planning boxes from 9 to 39.</li>
-                    </ul>
-                  </div>
-                  <div class="metric-chips" aria-label="Key metrics">
-                    <span class="metric-chip"><strong>7-agent</strong> RAG framework</span>
-                    <span class="metric-chip"><strong>93.15%</strong> recall · 2,382 expert-labeled entries</span>
-                    <span class="metric-chip accent"><strong>9 &rarr; 39</strong> complete 3D planning boxes</span>
-                  </div>
-                </div>
-
-                <div class="cv-theme">
-                  <h4 class="cv-theme-title"><span class="icon-circle accent"><i class="fas fa-lightbulb" aria-hidden="true"></i></span> Innovation &amp; knowledge sharing</h4>
-                  <div class="timeline-body">
-                    <ul>
-                      <li>Led four Data &amp; AI Academy sessions and demonstrated RAG-Engineer at an agentic AI workshop.</li>
-                      <li>Drafted two manuscripts on visual anomaly detection and adaptive thresholds, including a review of 77 papers. Co-authored four invention disclosures, two as lead inventor. Philips filed a patent application for one of them.</li>
-                    </ul>
-                  </div>
-                  <div class="metric-chips" aria-label="Key metrics">
-                    <span class="metric-chip"><strong>4</strong> Data &amp; AI Academy sessions</span>
-                    <span class="metric-chip"><strong>4</strong> invention disclosures (2 as lead inventor)</span>
-                    <span class="metric-chip accent"><strong>1</strong> patent application filed</span>
-                    <span class="metric-chip"><strong>77-paper</strong> review</span>
-                  </div>
-                </div>
               </div>
 
               <div class="skills-container cv-stack" aria-label="Tools used">
-                <span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span><span class="skill-tag">DINOv2</span><span class="skill-tag">Autoencoders</span><span class="skill-tag accent">RAG / agentic AI</span><span class="skill-tag accent">LLMs</span>
+                <span class="skill-tag">DINOv2</span><span class="skill-tag">PCA</span><span class="skill-tag">Adaptive thresholds</span><span class="skill-tag accent">OCR</span>
               </div>
             </div>
           </li>
@@ -263,7 +230,7 @@
         <h2 class="section-title">Research Profile</h2>
         <div class="card cv-profile">
           <p>AI researcher specializing in developing <strong>robust and fair deep learning methods</strong> to tackle <strong>class imbalance</strong>, <strong>long-tailed distributions</strong>, <strong>group biases</strong>, and <strong>limited data</strong> challenges. My work centers on <strong>computer vision and medical imaging</strong>, with contributions in oversampling, distribution calibration, mixed-data augmentation, boundary-fidelity principles, and autoencoder-based generative modeling to synthesize balanced representations and improve recognition on biased image datasets.</p>
-          <p>Future directions include <strong>partial-label long-tailed image recognition</strong>, <strong>continual learning</strong>, and <strong>intersectional fairness in medical imaging</strong>. I have also contributed to understanding the reasoning capabilities and representational limits of <strong>large language models (LLMs)</strong>, through studies on in-context learning (ICL) with structured tasks and the architectural foundations of attention, complementing my core expertise in computer vision and generative modeling.</p>
+          <p>I have also contributed to understanding the reasoning capabilities and representational limits of <strong>large language models (LLMs)</strong>, through studies on in-context learning (ICL) with structured tasks and the architectural foundations of attention, complementing my core expertise in computer vision and generative modeling.</p>
           <div class="card-footer"><a href="publications.html" class="text-link">See publications <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
         </div>
       </section>
@@ -396,10 +363,6 @@
             <h4 class="cv-skill-group">Libraries</h4>
             <div class="skills-container">
               <span class="skill-tag accent">Hugging Face Transformers &amp; Diffusers</span><span class="skill-tag accent">OpenAI API</span><span class="skill-tag accent">scikit-learn</span><span class="skill-tag accent">OpenCV</span><span class="skill-tag accent">Pandas</span><span class="skill-tag accent">NumPy</span><span class="skill-tag accent">torchvision</span>
-            </div>
-            <h4 class="cv-skill-group">MLOps &amp; applied AI</h4>
-            <div class="skills-container">
-              <span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span><span class="skill-tag">DINOv2</span><span class="skill-tag">RAG / agentic AI</span>
             </div>
             <h4 class="cv-skill-group">Domains</h4>
             <div class="skills-container">

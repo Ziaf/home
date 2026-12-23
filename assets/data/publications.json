@@ -227,6 +227,29 @@
     ]
   },
   {
+    "id": "ur3",
+    "title": "Identifiability and Order-Dimension Limits of In-Context Learning on Partial Orders",
+    "authors": [
+      "F. Ansari",
+      "D. Dutta",
+      "S. Das"
+    ],
+    "venue": "arXiv preprint arXiv:2608.14004",
+    "venue_short": "arXiv",
+    "year": 2026,
+    "type": "preprint",
+    "status": "under-review",
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2608.14004",
+      "pdf": "https://arxiv.org/pdf/2608.14004"
+    },
+    "tags": [
+      "In-context learning",
+      "Partial orders",
+      "LLMs"
+    ]
+  },
+  {
     "id": "ur2",
     "title": "APFEx: Adaptive Pareto Front Explorer for Intersectional Fairness",
     "authors": [
